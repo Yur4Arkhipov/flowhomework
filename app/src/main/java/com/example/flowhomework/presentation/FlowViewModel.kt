@@ -15,11 +15,11 @@ data class UiState(
     val error: String? = null
 )
 
-class FlowViewModel : ViewModel() {
+open class FlowViewModel : ViewModel() {
     private val repository = Repository()
 
     private val _uiState = MutableStateFlow(UiState())
-    val uiState: StateFlow<UiState> = _uiState
+    open val uiState: StateFlow<UiState> = _uiState
 
     init {
         load()
